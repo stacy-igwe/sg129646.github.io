@@ -1,0 +1,19 @@
+# YOUR READING LIST
+# Add one block per book, newest at the top. The Books page updates itself.
+#
+# Copy this, paste it below the line, and remove the "# " at the start of each line:
+#
+# - title: "Half of a Yellow Sun"
+#   author: "Chimamanda Ngozi Adichie"
+#   finished: 2027-01-08
+#   cover: "half-of-a-yellow-sun.jpg"
+#   rating: 5
+#   note: "One or two sentences about it."
+#
+# - Only title is required. Keep the quotation marks around text.
+# - Leave out "finished" and the book shows under "Reading now".
+# - "cover" is the name of an image in the images/books folder. Leave it out and
+#   the page draws a plain cover.
+# - finished is year-month-day.
+# ---------------------------------------------------------------------------
+
