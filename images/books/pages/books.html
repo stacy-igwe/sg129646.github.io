@@ -11,45 +11,51 @@ sitemap: false
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>My books</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Serif:wght@800&display=swap">
 <style>
+  /* CHANGE THE LOOK HERE */
+  :root {
+    --font: -apple-system, "San Francisco", "Roboto", "Segoe UI", "Helvetica Neue", Arial, sans-serif; /* same as the rest of the site */
+    --page: #fcf8f5;   /* background */
+    --text: #494e52;   /* words */
+    --accent: #2f7f99; /* top bar, counts, stars, buttons */
+  }
   * { box-sizing: border-box; }
-  body { margin: 0; background: #faf4e6; color: #2b1f18; border-top: 12px solid #a8521f; font: 16px/1.5 "Noto Sans", "Segoe UI", sans-serif; }
+  body { margin: 0; background: var(--page); color: var(--text); border-top: 12px solid var(--accent); font: 16px/1.5 var(--font); }
   .shelf { max-width: 1100px; margin: 0 auto; padding: 16px 20px 72px; }
-  .shelf h2 { margin: 48px 0 32px; text-align: center; font: 800 clamp(30px, 6vw, 52px)/1.1 "Noto Serif", Georgia, serif; }
-  .shelf h2 small { display: block; margin: 12px auto 0; font: 700 18px/1.4 "Noto Sans", "Segoe UI", sans-serif; color: #a8521f; }
-  .shelf h2::after { content: ""; display: block; width: 110px; height: 4px; margin: 18px auto 0; background: #a8521f; }
+  .shelf h2 { margin: 48px 0 32px; text-align: center; font: 700 clamp(26px, 5vw, 40px)/1.2 var(--font); }
+  .shelf h2 small { display: block; margin: 12px auto 0; font: 700 18px/1.4 var(--font); color: var(--accent); }
+  .shelf h2::after { content: ""; display: block; width: 110px; height: 4px; margin: 18px auto 0; background: var(--accent); }
   .shelf > p { margin: 96px 0; text-align: center; font-size: 20px; }
   .shelf-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px 20px; }
   .shelf-book { width: calc((100% - 80px) / 5); }
   @media (max-width: 760px) { .shelf-grid { gap: 22px 14px; } .shelf-book { width: calc((100% - 28px) / 3); } }
-  .shelf-cover { aspect-ratio: 2 / 3; border-radius: 12px; overflow: hidden; box-shadow: 6px 7px 0 #e3d5bd; background: #a8521f; }
+  .shelf-cover { aspect-ratio: 2 / 3; border-radius: 12px; overflow: hidden; box-shadow: 6px 7px 0 #e6e0db; background: var(--accent); }
   .shelf-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .shelf-plain { height: 100%; padding: 12% 10%; color: #fff; display: flex; flex-direction: column; justify-content: space-between; line-height: 1.2; font-size: 15px; overflow-wrap: anywhere; }
   .shelf-book p { margin: 14px 0 0; font-size: 14px; line-height: 1.4; }
   .shelf-book strong, .shelf-book span { display: block; }
   [hidden] { display: none !important; }
-  .shelf-stars { color: #a8521f; }
+  .shelf-stars { color: var(--accent); }
   .shelf-book[role=button] { cursor: pointer; }
   .shelf-book[role=button] .shelf-cover { transition: transform .15s; }
   .shelf-book[role=button]:hover .shelf-cover { transform: translateY(-4px); }
-  :focus-visible { outline: 3px solid #a8521f; outline-offset: 4px; border-radius: 8px; }
-  dialog { width: min(680px, calc(100% - 32px)); max-height: 88vh; overflow: auto; padding: 28px; border: 0; border-top: 10px solid #a8521f; border-radius: 14px; background: #fffaf0; color: #2b1f18; }
-  dialog::backdrop { background: rgba(43, 31, 24, .6); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
+  dialog { width: min(680px, calc(100% - 32px)); max-height: 88vh; overflow: auto; padding: 28px; border: 0; border-top: 10px solid var(--accent); border-radius: 14px; background: #fff; color: var(--text); }
+  dialog::backdrop { background: rgba(40, 45, 50, .6); }
   .pop { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 28px; }
-  .pop h3 { margin: 0 0 6px; font: 800 28px/1.15 "Noto Serif", Georgia, serif; overflow-wrap: break-word; }
+  .pop h3 { margin: 0 0 6px; font: 700 26px/1.2 var(--font); overflow-wrap: break-word; }
   .pop p { margin: 0 0 10px; }
-  .pop .meta { color: #a8521f; font-weight: 700; }
+  .pop .meta { color: var(--accent); font-weight: 700; }
   .pop .note { margin-top: 18px; white-space: pre-line; overflow-wrap: break-word; }
-  dialog button { min-height: 44px; margin-top: 14px; padding: 8px 20px; border: 0; border-radius: 10px; background: #a8521f; color: #fff; font: 700 16px "Noto Sans", "Segoe UI", sans-serif; cursor: pointer; }
+  dialog button { min-height: 44px; margin-top: 14px; padding: 8px 20px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font: 700 16px var(--font); cursor: pointer; }
   .form { display: grid; gap: 12px; }
   .form label { display: grid; gap: 4px; font-weight: 700; font-size: 15px; }
-  .form input, .form select, .form textarea { width: 100%; min-height: 44px; padding: 8px 12px; border: 1.5px solid #b9a78f; border-radius: 10px; background: #fff; color: #2b1f18; font: 400 16px/1.4 "Noto Sans", "Segoe UI", sans-serif; }
+  .form input, .form select, .form textarea { width: 100%; min-height: 44px; padding: 8px 12px; border: 1.5px solid #b5babd; border-radius: 10px; background: #fff; color: var(--text); font: 400 16px/1.4 var(--font); }
   .form .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .btns { display: flex; flex-wrap: wrap; gap: 10px; }
-  button.plain { background: transparent; color: #a8521f; box-shadow: inset 0 0 0 1.5px #a8521f; }
-  #bar { position: sticky; bottom: 0; padding: 12px 20px; background: #2b1f18; color: #faf4e6; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: center; }
-  #bar button { min-height: 44px; padding: 8px 18px; border: 0; border-radius: 10px; background: #e39a68; color: #2b1f18; font: 700 16px "Noto Sans", "Segoe UI", sans-serif; cursor: pointer; }
+  button.plain { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+  #bar { position: sticky; bottom: 0; padding: 12px 20px; background: #494e52; color: #fff; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: center; }
+  #bar button { min-height: 44px; padding: 8px 18px; border: 0; border-radius: 10px; background: #fff; color: var(--text); font: 700 16px var(--font); cursor: pointer; }
   #bar p { margin: 0; }
   @media (max-width: 560px) { .pop { grid-template-columns: minmax(0, 1fr); } .pop .shelf-cover { width: 150px; } }
   @media (prefers-reduced-motion: reduce) { .shelf-cover { transition: none !important; } }
@@ -115,7 +121,7 @@ sitemap: false
 <dialog id="how" aria-labelledby="how-h"><h3 id="how-h" style="margin-top:0">Save to your site</h3><p id="how-t"></p>
   <ol><li>Click <b>Open GitHub</b>. Your book list opens there.</li><li>Click inside the text, then press Cmd+A (Mac) or Ctrl+A (Windows) to select all of it.</li><li>Paste, then click <b>Commit changes</b>.</li></ol>
   <textarea id="how-y" rows="5" readonly aria-label="Your updated book list" style="width:100%"></textarea>
-  <div class="btns"><a href="https://github.com/stacy-igwe/sg129646.github.io/edit/master/_data/books.yml" target="_blank" rel="noopener" style="display:inline-block;margin-top:14px;padding:10px 20px;border-radius:10px;background:#a8521f;color:#fff;font-weight:700;text-decoration:none">Open GitHub</a><button class="plain" id="how-x">Close</button></div></dialog>
+  <div class="btns"><a href="https://github.com/stacy-igwe/sg129646.github.io/edit/master/_data/books.yml" target="_blank" rel="noopener" style="display:inline-block;margin-top:14px;padding:10px 20px;border-radius:10px;background:var(--accent);color:#fff;font:700 16px var(--font);text-decoration:none">Open GitHub</a><button class="plain" id="how-x">Close</button></div></dialog>
 <script type="application/json" id="book-data">{{ site.data.books | jsonify | replace: "</", "<\/" }}</script>
 <script>
 {
