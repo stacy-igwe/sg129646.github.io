@@ -1,19 +1,156 @@
 # YOUR READING LIST
-# Add one block per book, newest at the top. The Books page updates itself.
+# The Books page updates itself from this file.
 #
-# Copy this, paste it below the line, and remove the "# " at the start of each line:
+# WHEN YOU FINISH A BOOK: find it below, delete its "want: true" line, and put
+# these in its place (rating and note are optional):
 #
-# - title: "Half of a Yellow Sun"
-#   author: "Chimamanda Ngozi Adichie"
 #   finished: 2027-01-08
-#   cover: "half-of-a-yellow-sun.jpg"
 #   rating: 5
 #   note: "One or two sentences about it."
 #
-# - Only title is required. Keep the quotation marks around text.
-# - Leave out "finished" and the book shows under "Reading now".
-# - "cover" is the name of an image in the images/books folder. Leave it out and
-#   the page draws a plain cover.
+# WHEN YOU START A BOOK: just delete its "want: true" line. It moves to "Reading now".
+#
+# TO ADD A BOOK: copy a block below, paste it at the bottom, and change the details.
+#
+# - Keep the quotation marks, and the two spaces at the start of each line.
+# - Do not type a "#" in front of those lines.
 # - finished is year-month-day.
+# - cover is the name of an image in the images/books folder. Leave it out and
+#   the page draws a plain cover.
 # ---------------------------------------------------------------------------
+
+- title: "An Orchestra of Minorities"
+  author: "Chigozie Obioma"
+  cover: "an-orchestra-of-minorities.jpg"
+  want: true
+
+- title: "Atmosphere"
+  author: "Taylor Jenkins Reid"
+  cover: "atmosphere.jpg"
+  want: true
+
+- title: "I Who Have Never Known Men"
+  author: "Jacqueline Harpman"
+  cover: "i-who-have-never-known-men.jpg"
+  want: true
+
+- title: "The Parlour Wife"
+  author: "Foluso Agbaje"
+  cover: "the-parlour-wife.jpg"
+  want: true
+
+- title: "I Do Not Come to You by Chance"
+  author: "Adaobi Tricia Nwaubani"
+  cover: "i-do-not-come-to-you-by-chance.jpg"
+  want: true
+
+- title: "Sankofa"
+  author: "Chibundu Onuzo"
+  cover: "sankofa.jpg"
+  want: true
+
+- title: "Parable of the Sower"
+  author: "Octavia E. Butler"
+  cover: "parable-of-the-sower.jpg"
+  want: true
+
+- title: "Love by the Book"
+  author: "Jessica George"
+  cover: "love-by-the-book.jpg"
+  want: true
+
+- title: "Welcome to the Hyunam-Dong Bookshop"
+  author: "Hwang Bo-Reum"
+  cover: "welcome-to-the-hyunam-dong-bookshop.jpg"
+  want: true
+
+- title: "Every Story Is a Love Story"
+  author: "Imbolo Mbue"
+  cover: "every-story-is-a-love-story.jpg"
+  want: true
+
+- title: "Giovanni’s Room"
+  author: "James Baldwin"
+  cover: "giovannis-room.jpg"
+  want: true
+
+- title: "Martyr!"
+  author: "Kaveh Akbar"
+  cover: "martyr.jpg"
+  want: true
+
+- title: "The Fire Next Time"
+  author: "James Baldwin"
+  cover: "the-fire-next-time.jpg"
+  want: true
+
+- title: "The Bluest Eye"
+  author: "Toni Morrison"
+  cover: "the-bluest-eye.jpg"
+  want: true
+
+- title: "So Long a Letter"
+  author: "Mariama Bâ"
+  cover: "so-long-a-letter.jpg"
+  want: true
+
+- title: "Second Class Citizen"
+  author: "Buchi Emecheta"
+  cover: "second-class-citizen.jpg"
+  want: true
+
+- title: "Tomorrow Died Yesterday"
+  author: "Chimeka Garricks"
+  cover: "tomorrow-died-yesterday.jpg"
+  want: true
+
+- title: "American Hagwon"
+  author: "Min Jin Lee"
+  cover: "american-hagwon.jpg"
+  want: true
+
+- title: "The Carbon Wave"
+  author: "Leah C. Stokes"
+  cover: "the-carbon-wave.jpg"
+  want: true
+
+- title: "The True Confessions of First Lady Freeman"
+  author: "Deesha Philyaw"
+  cover: "the-true-confessions-of-first-lady-freeman.jpg"
+  want: true
+
+- title: "Kin"
+  author: "Tayari Jones"
+  cover: "kin.jpg"
+  want: true
+
+- title: "The Correspondent"
+  author: "Virginia Evans"
+  cover: "the-correspondent.jpg"
+  want: true
+
+- title: "The Arsonists’ City"
+  author: "Hala Alyan"
+  cover: "the-arsonists-city.jpg"
+  want: true
+
+- title: "Fruit Fly"
+  author: "Josh Silver"
+  cover: "fruit-fly.jpg"
+  want: true
+
+- title: "Yesteryear"
+  author: "Caro Claire Burke"
+  cover: "yesteryear.jpg"
+  want: true
+
+- title: "My Sister, the Serial Killer"
+  author: "Oyinkan Braithwaite"
+  cover: "my-sister-the-serial-killer.jpg"
+  want: true
+
+- title: "The Mechanics of Yenagoa"
+  author: "Michael Afenfia"
+  cover: "the-mechanics-of-yenagoa.jpg"
+  want: true
 
