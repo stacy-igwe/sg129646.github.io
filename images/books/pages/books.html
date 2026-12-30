@@ -28,7 +28,31 @@ sitemap: false
   .shelf-plain { height: 100%; padding: 12% 10%; color: #fff; display: flex; flex-direction: column; justify-content: space-between; line-height: 1.2; font-size: 15px; overflow-wrap: anywhere; }
   .shelf-book p { margin: 14px 0 0; font-size: 14px; line-height: 1.4; }
   .shelf-book strong, .shelf-book span { display: block; }
+  [hidden] { display: none !important; }
   .shelf-stars { color: #a8521f; }
+  .shelf-book[role=button] { cursor: pointer; }
+  .shelf-book[role=button] .shelf-cover { transition: transform .15s; }
+  .shelf-book[role=button]:hover .shelf-cover { transform: translateY(-4px); }
+  :focus-visible { outline: 3px solid #a8521f; outline-offset: 4px; border-radius: 8px; }
+  dialog { width: min(680px, calc(100% - 32px)); max-height: 88vh; overflow: auto; padding: 28px; border: 0; border-top: 10px solid #a8521f; border-radius: 14px; background: #fffaf0; color: #2b1f18; }
+  dialog::backdrop { background: rgba(43, 31, 24, .6); }
+  .pop { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 28px; }
+  .pop h3 { margin: 0 0 6px; font: 800 28px/1.15 "Noto Serif", Georgia, serif; overflow-wrap: break-word; }
+  .pop p { margin: 0 0 10px; }
+  .pop .meta { color: #a8521f; font-weight: 700; }
+  .pop .note { margin-top: 18px; white-space: pre-line; overflow-wrap: break-word; }
+  dialog button { min-height: 44px; margin-top: 14px; padding: 8px 20px; border: 0; border-radius: 10px; background: #a8521f; color: #fff; font: 700 16px "Noto Sans", "Segoe UI", sans-serif; cursor: pointer; }
+  .form { display: grid; gap: 12px; }
+  .form label { display: grid; gap: 4px; font-weight: 700; font-size: 15px; }
+  .form input, .form select, .form textarea { width: 100%; min-height: 44px; padding: 8px 12px; border: 1.5px solid #b9a78f; border-radius: 10px; background: #fff; color: #2b1f18; font: 400 16px/1.4 "Noto Sans", "Segoe UI", sans-serif; }
+  .form .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  button.plain { background: transparent; color: #a8521f; box-shadow: inset 0 0 0 1.5px #a8521f; }
+  #bar { position: sticky; bottom: 0; padding: 12px 20px; background: #2b1f18; color: #faf4e6; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: center; }
+  #bar button { min-height: 44px; padding: 8px 18px; border: 0; border-radius: 10px; background: #e39a68; color: #2b1f18; font: 700 16px "Noto Sans", "Segoe UI", sans-serif; cursor: pointer; }
+  #bar p { margin: 0; }
+  @media (max-width: 560px) { .pop { grid-template-columns: minmax(0, 1fr); } .pop .shelf-cover { width: 150px; } }
+  @media (prefers-reduced-motion: reduce) { .shelf-cover { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -72,5 +96,97 @@ sitemap: false
   </div>
 {% endif %}
 </div>
+
+<dialog id="pop" aria-labelledby="pop-title">
+  <div class="pop"><div id="pop-cover"></div>
+  <div><h3 id="pop-title"></h3><p id="pop-author"></p><p class="meta" id="pop-meta"></p><p class="note" id="pop-note"></p><div class="btns"><button id="pop-edit" hidden>Edit book</button><button id="pop-close">Close</button></div></div></div>
+</dialog>
+<dialog id="ed" aria-labelledby="ed-h"><form class="form" id="ed-form"><h3 id="ed-h" style="margin:0">Edit book</h3>
+  <label>Title<input id="f-title" required></label>
+  <label>Author<input id="f-author"></label>
+  <div class="two"><label>Shelf<select id="f-shelf"><option value="want">Want to read</option><option value="reading">Reading now</option><option value="finished">Finished</option></select></label>
+  <label id="f-datel">Finished on<input id="f-date" type="date"></label></div>
+  <label>Rating<select id="f-rating"><option value="">No rating</option><option value="1">1 star</option><option value="2">2 stars</option><option value="3">3 stars</option><option value="4">4 stars</option><option value="5">5 stars</option></select></label>
+  <label>Notes (public once you save them to your site)<textarea id="f-note" rows="5"></textarea></label>
+  <label>Cover file name in images/books<input id="f-cover" placeholder="my-book.jpg"></label>
+  <div class="btns"><button>Keep changes</button><button type="button" class="plain" id="ed-x">Cancel</button><button type="button" class="plain" id="ed-del">Remove book</button></div>
+</form></dialog>
+<div id="bar" hidden><p id="bar-t" role="status"></p><button id="bar-add">Add a book</button><button id="bar-go" hidden>Copy list and open GitHub</button><button id="bar-undo" hidden>Undo all</button></div>
+<dialog id="how" aria-labelledby="how-h"><h3 id="how-h" style="margin-top:0">Save to your site</h3><p id="how-t"></p>
+  <ol><li>Click <b>Open GitHub</b>. Your book list opens there.</li><li>Click inside the text, then press Cmd+A (Mac) or Ctrl+A (Windows) to select all of it.</li><li>Paste, then click <b>Commit changes</b>.</li></ol>
+  <textarea id="how-y" rows="5" readonly aria-label="Your updated book list" style="width:100%"></textarea>
+  <div class="btns"><a href="https://github.com/stacy-igwe/sg129646.github.io/edit/master/_data/books.yml" target="_blank" rel="noopener" style="display:inline-block;margin-top:14px;padding:10px 20px;border-radius:10px;background:#a8521f;color:#fff;font-weight:700;text-decoration:none">Open GitHub</a><button class="plain" id="how-x">Close</button></div></dialog>
+<script type="application/json" id="book-data">{{ site.data.books | jsonify | replace: "</", "<\/" }}</script>
+<script>
+{
+  const $ = id => document.getElementById(id), pop = $('pop');
+  const live = JSON.parse($('book-data').textContent) || [];
+  // Edit mode: open the page with #edit at the end of its address.
+  // Changes wait in this browser until the list is pasted into GitHub.
+  const KEY = 'books-edits', FIELDS = ['title', 'author', 'finished', 'rating', 'note', 'cover', 'want'];
+  const same = (a, b) => FIELDS.every(f => String(a[f] || '') === String(b[f] || ''));
+  let edits = {}, current = null;
+  try { edits = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+  const tidy = () => { for (const k in edits) { const e = edits[k], b = live.find(b => b.title === (k.startsWith('+') ? e && e.title : k)); if (e === null ? !live.some(b => b.title === k) : (b && same(b, e)) || (!k.startsWith('+') && !b && live.some(x => same(x, e)))) delete edits[k]; } };
+  const store = () => { tidy(); try { localStorage.setItem(KEY, JSON.stringify(edits)); } catch {} bar(); };
+  const now = b => edits[b.title] === undefined ? b : edits[b.title];
+  const editing = () => location.hash === '#edit';
+  const q = v => JSON.stringify(String(v));
+  const today = () => { const d = new Date(); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-'); };
+  const yaml = () => {
+    const all = live.map(now).concat(Object.keys(edits).filter(k => k.startsWith('+')).map(k => edits[k])).filter(Boolean);
+    return '# YOUR READING LIST\n# To change it, open https://stacyigwe.com/books/#edit\n# or edit the blocks below. "want: true" means Want to read. With no "want"\n# and no "finished" date, a book shows under Reading now.\n\n' +
+      (all.length ? all.map(b => '- title: ' + q(b.title) + '\n' + ['author', 'cover'].filter(f => b[f]).map(f => '  ' + f + ': ' + q(b[f]) + '\n').join('') +
+        (b.finished ? '  finished: ' + String(b.finished).slice(0, 10) + '\n' : b.want ? '  want: true\n' : '') + (b.rating ? '  rating: ' + Number(b.rating) + '\n' : '') + (b.note ? '  note: ' + q(b.note) + '\n' : '')).join('\n') : '[]\n');
+  };
+  const bar = () => { const n = Object.keys(edits).length; $('bar').hidden = !editing(); $('pop-edit').hidden = !editing(); $('bar-t').textContent = n ? n + (n === 1 ? ' change' : ' changes') + ' not on your site yet' : 'Edit mode: click a book to change it'; $('bar-go').hidden = $('bar-undo').hidden = !n; };
+  const shelf = () => { $('f-datel').hidden = $('f-shelf').value !== 'finished'; };
+  const edit = (key, b) => {
+    current = key; $('ed-h').textContent = key ? 'Edit book' : 'Add a book'; $('ed-del').hidden = !key;
+    for (const f of ['title', 'author', 'rating', 'note', 'cover']) $('f-' + f).value = b[f] || '';
+    $('f-shelf').value = b.finished ? 'finished' : b.want ? 'want' : 'reading'; $('f-date').value = String(b.finished || today()).slice(0, 10); shelf(); $('ed').showModal();
+  };
+  $('f-shelf').onchange = shelf; $('ed-x').onclick = () => $('ed').close(); $('how-x').onclick = () => $('how').close();
+  $('ed-form').onsubmit = e => {
+    e.preventDefault(); const v = f => $('f-' + f).value.trim(), s = v('shelf'), title = v('title'); if (!title) return;
+    const b = { title, author: v('author'), cover: v('cover'), note: v('note') };
+    if (v('rating')) b.rating = +v('rating'); if (s === 'finished') b.finished = v('date') || today(); if (s === 'want') b.want = true;
+    edits[current || '+' + Date.now()] = b; store(); $('ed').close();
+  };
+  $('ed-del').onclick = () => { edits[current] = null; store(); $('ed').close(); };
+  $('bar-add').onclick = () => edit(null, { want: true });
+  $('bar-undo').onclick = () => { edits = {}; store(); };
+  $('bar-go').onclick = async () => { const y = yaml(); $('how-y').value = y; let ok = true; try { await navigator.clipboard.writeText(y); } catch { ok = false; } $('how-t').textContent = ok ? 'Your updated list is copied.' : 'Copy everything in the box below first.'; $('how').showModal(); };
+  addEventListener('hashchange', bar); store();
+  const books = live;
+  const date = d => { const [y, m, n] = String(d).slice(0, 10).split('-').map(Number); return n ? new Date(y, m - 1, n).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : String(d); };
+  document.querySelectorAll('.shelf-book').forEach(card => {
+    const title = card.querySelector('p strong').textContent;
+    const base = books.find(b => String(b.title) === title);
+    if (!base) return;
+    let b = base;
+    // Long notes live in the pop-up, so the grid stays tidy
+    if (b.note) card.querySelector('p span:last-child').hidden = true;
+    card.setAttribute('role', 'button');
+    card.tabIndex = 0;
+    card.setAttribute('aria-label', 'Open ' + title);
+    const open = () => {
+      b = editing() ? now(base) || base : base;
+      $('pop-edit').onclick = () => { pop.close(); edit(base.title, b); };
+      $('pop-cover').replaceChildren(card.querySelector('.shelf-cover').cloneNode(true));
+      $('pop-title').textContent = b.title;
+      $('pop-author').textContent = b.author || '';
+      const stars = b.rating ? '★'.repeat(b.rating) + '☆'.repeat(Math.max(0, 5 - b.rating)) : '';
+      $('pop-meta').textContent = b.finished ? 'Finished ' + date(b.finished) + (stars ? '  ' + stars : '') : b.want ? 'Want to read' : 'Reading now';
+      $('pop-note').textContent = b.note || 'No notes yet.';
+      pop.showModal();
+    };
+    card.onclick = open;
+    card.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } };
+  });
+  $('pop-close').onclick = () => pop.close();
+  pop.onclick = e => { if (e.target === pop) pop.close(); };
+}
+</script>
 </body>
 </html>
