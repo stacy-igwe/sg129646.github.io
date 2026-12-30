@@ -1,0 +1,13 @@
+{% assign bk = include.book %}
+<div class="shelf-book">
+  <div class="shelf-cover">
+    {% if bk.cover %}<img src="{{ '/images/books/' | append: bk.cover | relative_url }}" alt="Cover of {{ bk.title | escape }}" loading="lazy">
+    {% else %}<div class="shelf-plain" aria-hidden="true"><strong>{{ bk.title | escape }}</strong><span>{{ bk.author | escape }}</span></div>{% endif %}
+  </div>
+  <p>
+    <strong>{{ bk.title | escape }}</strong>
+    {% if bk.author %}<span>{{ bk.author | escape }}</span>{% endif %}
+    {% if bk.rating %}<span class="shelf-stars" role="img" aria-label="{{ bk.rating }} out of 5 stars">{% for i in (1..5) %}{% if i <= bk.rating %}★{% else %}☆{% endif %}{% endfor %}</span>{% endif %}
+    {% if bk.note %}<span>{{ bk.note | escape }}</span>{% endif %}
+  </p>
+</div>

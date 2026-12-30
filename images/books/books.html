@@ -1,0 +1,67 @@
+---
+layout: null
+title: "Books"
+permalink: /books/
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>My books</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Serif:wght@800&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #faf4e6; color: #2b1f18; border-top: 12px solid #a8521f; font: 16px/1.5 "Noto Sans", "Segoe UI", sans-serif; }
+  .shelf { max-width: 1100px; margin: 0 auto; padding: 16px 20px 72px; }
+  .shelf h2 { margin: 48px 0 32px; text-align: center; font: 800 clamp(30px, 6vw, 52px)/1.1 "Noto Serif", Georgia, serif; }
+  .shelf h2 small { display: block; margin: 12px auto 0; font: 700 18px/1.4 "Noto Sans", "Segoe UI", sans-serif; color: #a8521f; }
+  .shelf h2::after { content: ""; display: block; width: 110px; height: 4px; margin: 18px auto 0; background: #a8521f; }
+  .shelf > p { margin: 96px 0; text-align: center; font-size: 20px; }
+  .shelf-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px 20px; }
+  .shelf-book { width: calc((100% - 80px) / 5); }
+  @media (max-width: 760px) { .shelf-grid { gap: 22px 14px; } .shelf-book { width: calc((100% - 28px) / 3); } }
+  .shelf-cover { aspect-ratio: 2 / 3; border-radius: 12px; overflow: hidden; box-shadow: 6px 7px 0 #e3d5bd; background: #a8521f; }
+  .shelf-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .shelf-plain { height: 100%; padding: 12% 10%; color: #fff; display: flex; flex-direction: column; justify-content: space-between; line-height: 1.2; font-size: 15px; overflow-wrap: anywhere; }
+  .shelf-book p { margin: 14px 0 0; font-size: 14px; line-height: 1.4; }
+  .shelf-book strong, .shelf-book span { display: block; }
+  .shelf-stars { color: #a8521f; }
+</style>
+</head>
+<body>
+<div class="shelf">
+{% assign years = "" %}
+{% assign reading = 0 %}
+{% for b in site.data.books %}
+  {% if b.finished %}
+    {% assign y = b.finished | date: "%Y" %}
+    {% unless years contains y %}{% assign years = years | append: y | append: "," %}{% endunless %}
+  {% else %}{% assign reading = reading | plus: 1 %}{% endif %}
+{% endfor %}
+{% assign years = years | split: "," | sort | reverse %}
+
+{% if reading == 0 and years.size == 0 %}
+  <p>My 2027 reading list starts here soon.</p>
+{% endif %}
+
+{% if reading > 0 %}
+  <h2>Reading now</h2>
+  <div class="shelf-grid">
+  {% for b in site.data.books %}{% unless b.finished %}{% include book-card.html book=b %}{% endunless %}{% endfor %}
+  </div>
+{% endif %}
+
+{% for year in years %}
+  {% assign n = 0 %}
+  {% for b in site.data.books %}{% if b.finished %}{% assign y = b.finished | date: "%Y" %}{% if y == year %}{% assign n = n | plus: 1 %}{% endif %}{% endif %}{% endfor %}
+  <h2>Books I read in {{ year }} <small>{{ n }} {% if n == 1 %}book{% else %}books{% endif %}</small></h2>
+  <div class="shelf-grid">
+  {% for b in site.data.books %}{% if b.finished %}{% assign y = b.finished | date: "%Y" %}{% if y == year %}{% include book-card.html book=b %}{% endif %}{% endif %}{% endfor %}
+  </div>
+{% endfor %}
+</div>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Put book cover images in this folder. Use simple names such as half-of-a-yellow-sun.jpg, then write that name on the book's cover line in _data/books.yml.
