@@ -66,7 +66,7 @@ sitemap: false
 {% endfor %}
 
 {% if want > 0 %}
-  <h2>Want to read in 2027 <small>{{ want }} {% if want == 1 %}book{% else %}books{% endif %}</small></h2>
+  <h2>Books I Want To Read In 2027 <small>{{ want }} {% if want == 1 %}book{% else %}books{% endif %}</small></h2>
   <div class="shelf-grid">
   {% for b in site.data.books %}{% if b.want %}{% unless b.finished %}{% include book-card.html book=b %}{% endunless %}{% endif %}{% endfor %}
   </div>
