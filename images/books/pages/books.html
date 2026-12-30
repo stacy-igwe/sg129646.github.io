@@ -35,22 +35,24 @@ sitemap: false
 <div class="shelf">
 {% assign years = "" %}
 {% assign reading = 0 %}
+{% assign want = 0 %}
 {% for b in site.data.books %}
   {% if b.finished %}
     {% assign y = b.finished | date: "%Y" %}
     {% unless years contains y %}{% assign years = years | append: y | append: "," %}{% endunless %}
+  {% elsif b.want %}{% assign want = want | plus: 1 %}
   {% else %}{% assign reading = reading | plus: 1 %}{% endif %}
 {% endfor %}
 {% assign years = years | split: "," | sort | reverse %}
 
-{% if reading == 0 and years.size == 0 %}
+{% if reading == 0 and want == 0 and years.size == 0 %}
   <p>My 2027 reading list starts here soon.</p>
 {% endif %}
 
 {% if reading > 0 %}
   <h2>Reading now</h2>
   <div class="shelf-grid">
-  {% for b in site.data.books %}{% unless b.finished %}{% include book-card.html book=b %}{% endunless %}{% endfor %}
+  {% for b in site.data.books %}{% unless b.finished or b.want %}{% include book-card.html book=b %}{% endunless %}{% endfor %}
   </div>
 {% endif %}
 
@@ -62,6 +64,13 @@ sitemap: false
   {% for b in site.data.books %}{% if b.finished %}{% assign y = b.finished | date: "%Y" %}{% if y == year %}{% include book-card.html book=b %}{% endif %}{% endif %}{% endfor %}
   </div>
 {% endfor %}
+
+{% if want > 0 %}
+  <h2>Want to read in 2027 <small>{{ want }} {% if want == 1 %}book{% else %}books{% endif %}</small></h2>
+  <div class="shelf-grid">
+  {% for b in site.data.books %}{% if b.want %}{% unless b.finished %}{% include book-card.html book=b %}{% endunless %}{% endif %}{% endfor %}
+  </div>
+{% endif %}
 </div>
 </body>
 </html>
